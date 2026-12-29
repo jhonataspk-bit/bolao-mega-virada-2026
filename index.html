@@ -412,28 +412,30 @@
       conferirJogos();
     }
 
-    function simularEstrategiaJogos(saldoLiquido) {
-      let restante = saldoLiquido;
-      
-      const qtd8 = Math.floor(restante / 168);
-      restante = restante % 168;
+  function simularEstrategiaJogos(saldoLiquido) {
+    const orcamento8 = saldoLiquido * 0.50;
+    const orcamento7 = saldoLiquido * 0.30;
+    const orcamento6 = saldoLiquido * 0.20;
 
-      const qtd7 = Math.floor(restante / 42);
-      restante = restante % 42;
+  let qtd8 = Math.floor(orcamento8 / 168);
+  let sobra8 = orcamento8 - (qtd8 * 168);
 
-      const qtd6 = Math.floor(restante / 6);
-      restante = restante % 6;
+  let qtd7 = Math.floor((orcamento7 + sobra8) / 42);
+  let sobra7 = (orcamento7 + sobra8) - (qtd7 * 42);
 
-      const combinacoesEquivalentes = (qtd8 * 28) + (qtd7 * 7) + (qtd6 * 1);
+  let qtd6 = Math.floor((orcamento6 + sobra7) / 6);
+  let restante = (orcamento6 + sobra7) - (qtd6 * 6);
 
-      document.getElementById('simSaldoLiquidoText').textContent = formatBRL(saldoLiquido);
-      document.getElementById('simQtd8').textContent = qtd8;
-      document.getElementById('simQtd7').textContent = qtd7;
-      document.getElementById('simQtd6').textContent = qtd6;
-      document.getElementById('simResto').textContent = formatBRL(restante);
-      document.getElementById('simTotalCombinacoes').textContent = `${combinacoesEquivalentes} apostas simples equivalentes`;
-    }
+  const combinacoesEquivalentes = (qtd8 * 28) + (qtd7 * 7) + (qtd6 * 1);
 
+  document.getElementById('simSaldoLiquidoText').textContent = formatBRL(saldoLiquido);
+  document.getElementById('simQtd8').textContent = qtd8;
+  document.getElementById('simQtd7').textContent = qtd7;
+  document.getElementById('simQtd6').textContent = qtd6;
+  document.getElementById('simResto').textContent = formatBRL(restante);
+  document.getElementById('simTotalCombinacoes').textContent = `${combinacoesEquivalentes} apostas simples equivalentes`;
+}
+    
     function renderJogos(drawnNumbers = []) {
       const container = document.getElementById('jogosContainer');
       const badge = document.getElementById('badgeTotalJogos');
