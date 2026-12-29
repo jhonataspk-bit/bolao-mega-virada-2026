@@ -197,6 +197,13 @@
             </div>
           </div>
 
+          <!-- 6 Dezenas -->
+          <div class="bg-black/30 rounded-xl p-4 border border-emerald-800/50 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-500/20 text-slate-300">6 DEZENAS (Simples)</span>
+              <p class="text-sm text-emerald-200 mt-2">Valor unitário: <strong>R$ 6,00</strong></p>
+              <p class="text-xs text-emerald-400/70">Probabilidade: 1 em 50.063.860</p>
+            </div>
             <div class="text-right">
               <span id="simQtd6" class="text-3xl font-black text-white">0</span>
               <span class="block text-xs text-emerald-400">jogos</span>
@@ -408,12 +415,16 @@
   function simularEstrategiaJogos(saldoLiquido) {
     const orcamento8 = saldoLiquido * 0.75;
     const orcamento7 = saldoLiquido * 0.25;
-    
+    const orcamento6 = saldoLiquido * 0.00;
+
   let qtd8 = Math.floor(orcamento8 / 168);
   let sobra8 = orcamento8 - (qtd8 * 168);
 
   let qtd7 = Math.floor((orcamento7 + sobra8) / 42);
   let sobra7 = (orcamento7 + sobra8) - (qtd7 * 42);
+
+  let qtd6 = Math.floor((orcamento6 + sobra7) / 6);
+  let restante = (orcamento6 + sobra7) - (qtd6 * 6);
 
   const combinacoesEquivalentes = (qtd8 * 28) + (qtd7 * 7) + (qtd6 * 1);
 
